@@ -3,7 +3,6 @@ using HomeControl.AccessControl.Domain.Users;
 using HomeControl.AccessControl.WebApi.Requests.Users;
 using HomeControl.Finances.WebApi.v1.Infrastructure.Controllers;
 using Microsoft.AspNetCore.Mvc;
-using System.Linq;
 
 namespace HomeControl.AccessControl.WebApi.Controllers
 {

@@ -11,7 +11,7 @@ namespace HomeControl.Identity.Jwt
     {
         public string GenerateToken(IJwtConfiguration configuration, int id, string name, string email)
         {
-            if (configuration == null) throw new ArgumentNullException(nameof(configuration));
+            ArgumentNullException.ThrowIfNull(configuration);
             if (id <= 0) throw new ArgumentException($"{nameof(id)} can't be less or equal to 0.", nameof(id));
             if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException($"{nameof(name)} can't be null or empty.", nameof(name));
             if (string.IsNullOrWhiteSpace(email)) throw new ArgumentException($"{nameof(email)} can't be null or empty.", nameof(email));
@@ -20,14 +20,14 @@ namespace HomeControl.Identity.Jwt
             ValidateConfiguration(configuration);
 
             byte[] byteKey = Convert.FromBase64String(configuration.SecretKey);
-            SigningCredentials credentials = new SigningCredentials(new SymmetricSecurityKey(byteKey), SecurityAlgorithms.HmacSha256Signature);
+            SigningCredentials credentials = new(new SymmetricSecurityKey(byteKey), SecurityAlgorithms.HmacSha256Signature);
 
-            ClaimsIdentity identity = new ClaimsIdentity(
+            ClaimsIdentity identity = new(
                 new List<Claim>
                 {
-                    new Claim(JwtClaimTypes.Id, id.ToString()),
-                    new Claim(JwtClaimTypes.Name, name),
-                    new Claim(JwtClaimTypes.Email, email),
+                    new(JwtClaimTypes.Id, id.ToString()),
+                    new(JwtClaimTypes.Name, name),
+                    new(JwtClaimTypes.Email, email),
                 }
             );
 
@@ -49,7 +49,7 @@ namespace HomeControl.Identity.Jwt
 
         public JwtValidationResult VerifyToken(IJwtConfiguration configuration, string token)
         {
-            if (configuration == null) throw new ArgumentNullException(nameof(configuration));
+            ArgumentNullException.ThrowIfNull(configuration);
             if (string.IsNullOrWhiteSpace(token)) throw new ArgumentException($"{nameof(token)} can't be null or empty.", nameof(token));
 
             //Throws exception on invalid configuration
@@ -84,7 +84,7 @@ namespace HomeControl.Identity.Jwt
 
         private void ValidateConfiguration(IJwtConfiguration configuration)
         {
-            StringBuilder sb = new StringBuilder();
+            StringBuilder sb = new();
             if (string.IsNullOrWhiteSpace(configuration.Audience)) sb.AppendLine("Audience is empty.");
             if (string.IsNullOrWhiteSpace(configuration.Issuer)) sb.AppendLine("Issuer is empty.");
             if (string.IsNullOrWhiteSpace(configuration.SecretKey)) sb.AppendLine("SecretKey is empty.");

@@ -2,7 +2,7 @@
 {
     public class CorsSettings
     {
-        public const string OptionsName = "CorsSettings";
+        public const string SettingsName = "CorsSettings";
         public const string PolicyName = "AllowPrivateOrigins";
 
         public string[] AllowedOrigins { get; set; }

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.Serialization;
 
 namespace HomeControl.Core.Infrastructure.Repository
 {
@@ -12,11 +11,6 @@ namespace HomeControl.Core.Infrastructure.Repository
 
         public EntityDifferentOwnerException(string message, Exception innerException)
             : base(message, innerException)
-        {
-        }
-
-        protected EntityDifferentOwnerException(SerializationInfo info, StreamingContext context) 
-            : base(info, context)
         {
         }
 

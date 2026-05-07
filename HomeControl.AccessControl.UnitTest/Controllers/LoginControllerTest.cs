@@ -178,7 +178,7 @@ namespace HomeControl.AccessControl.UnitTest.Controllers
             IJwtConfiguration jwtConfiguration = JwtHelper.GenerateIJwtConfiguration();
             LoginSettings settings = SettingsHelper.GenerateLoginSettings();
 
-            LoginController controller = new LoginController(queries, repository, jwtHandler, jwtConfiguration, settings);
+            LoginController controller = new(queries, repository, jwtHandler, jwtConfiguration, settings);
             return controller;
         }
     }

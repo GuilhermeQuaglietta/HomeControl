@@ -1,8 +1,6 @@
 ﻿using HomeControl.Identity.Jwt;
 using HomeControl.Identity.Jwt.Web;
-using HomeControl.Identity.Web.Filters;
 using Microsoft.AspNetCore.Mvc;
-using System;
 
 namespace HomeControl.Finances.WebApi.v1.Infrastructure.Controllers
 {

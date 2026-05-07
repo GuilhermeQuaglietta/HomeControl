@@ -17,12 +17,12 @@ namespace HomeControl.Identity.Jwt
         public static string GenerateToken(IJwtConfiguration configuration, string userName)
         {
             byte[] byteKey = Convert.FromBase64String(configuration.SecretKey);
-            SigningCredentials credentials = new SigningCredentials(new SymmetricSecurityKey(byteKey), SecurityAlgorithms.HmacSha256Signature);
+            SigningCredentials credentials = new(new SymmetricSecurityKey(byteKey), SecurityAlgorithms.HmacSha256Signature);
 
-            ClaimsIdentity identity = new ClaimsIdentity(
+            ClaimsIdentity identity = new(
                 new List<Claim>
                 {
-                    new Claim(ClaimTypes.UserName, userName),
+                    new(ClaimTypes.UserName, userName),
                 }
             );
 

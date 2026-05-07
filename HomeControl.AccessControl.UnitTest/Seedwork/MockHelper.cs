@@ -23,7 +23,7 @@ namespace HomeControl.AccessControl.UnitTest.Seedwork
         }
         public static Mock<IUserQueries> GenerateIUserQueriesMock(User loginUser, User findByEmailUser, User findByRecoveryKeyUser)
         {
-            Mock<IUserQueries> mock = new Mock<IUserQueries>();
+            Mock<IUserQueries> mock = new();
             mock.Setup(x => x.FindByEmail(It.IsAny<string>())).Returns(findByEmailUser);
             mock.Setup(x => x.FindByRecoveryKey(It.IsAny<string>())).Returns(findByRecoveryKeyUser);
             mock.Setup(x => x.LoginUser(It.IsAny<string>(), It.IsAny<string>())).Returns(loginUser);
@@ -33,7 +33,7 @@ namespace HomeControl.AccessControl.UnitTest.Seedwork
 
         public static Mock<IUserRepository> GenerateIUserRepositoryMock(User entity)
         {
-            Mock<IUserRepository> mock = new Mock<IUserRepository>();
+            Mock<IUserRepository> mock = new();
             return GenerateIRepositoryMock(mock, entity);
         }
 
@@ -41,7 +41,7 @@ namespace HomeControl.AccessControl.UnitTest.Seedwork
             where TEntity : class
             where TRepository : class, IRepository<TEntity>
         {
-            return GenerateIRepositoryMock(mock, entity, new List<TEntity>() { entity });
+            return GenerateIRepositoryMock(mock, entity, [entity]);
         }
         private static Mock<TRepository> GenerateIRepositoryMock<TRepository, TEntity>(Mock<TRepository> mock, TEntity entity, List<TEntity> entities)
             where TEntity : class

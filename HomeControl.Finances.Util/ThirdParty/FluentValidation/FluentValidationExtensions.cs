@@ -9,7 +9,7 @@ namespace HomeControl.Finances.Util.ThirdParty.FluentValidation
 
         public static string GetErrorMessages(this ValidationResult result)
         {
-            StringBuilder sb = new StringBuilder();
+            StringBuilder sb = new();
             foreach (var item in result.Errors)
                 sb.AppendLine(item.ErrorMessage);
 

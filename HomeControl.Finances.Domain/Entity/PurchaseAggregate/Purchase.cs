@@ -19,7 +19,7 @@ namespace HomeControl.Finances.Domain.Entity.PurchaseAggregate
 
         public Purchase()
         {
-            _itens = new List<PurchaseItem>();
+            _itens = [];
         }
 
         public Purchase(int id, DateTime date, int storeId)
@@ -27,14 +27,14 @@ namespace HomeControl.Finances.Domain.Entity.PurchaseAggregate
             SetId(id);
             SetDate(date);
             SetStore(storeId);
-            _itens = new List<PurchaseItem>();
+            _itens = [];
         }
         public Purchase(DateTime date, int storeId, int accountId)
         {
             SetDate(date);
             SetStore(storeId);
             SetAccount(accountId);
-            _itens = new List<PurchaseItem>();
+            _itens = [];
         }
         public Purchase(int id, DateTime date, int storeId, int accountId)
         {
@@ -42,14 +42,14 @@ namespace HomeControl.Finances.Domain.Entity.PurchaseAggregate
             SetDate(date);
             SetStore(storeId);
             SetAccount(accountId);
-            _itens = new List<PurchaseItem>();
+            _itens = [];
         }
         public Purchase(DateTime date, int storeId, int cardId, int installments)
         {
             SetDate(date);
             SetStore(storeId);
             SetCard(cardId, installments);
-            _itens = new List<PurchaseItem>();
+            _itens = [];
         }
         public Purchase(int id, DateTime date, int storeId, int cardId, int installments)
         {
@@ -57,7 +57,7 @@ namespace HomeControl.Finances.Domain.Entity.PurchaseAggregate
             SetDate(date);
             SetStore(storeId);
             SetCard(cardId, installments);
-            _itens = new List<PurchaseItem>();
+            _itens = [];
         }
 
         public Purchase SetId(int id)
@@ -110,7 +110,7 @@ namespace HomeControl.Finances.Domain.Entity.PurchaseAggregate
 
         public void AddItensList(IEnumerable<PurchaseItem> purchaseItens)
         {
-            _itens = purchaseItens.ToList();
+            _itens = [.. purchaseItens];
             CalculateTotalValue();
         }
         private void CalculateTotalValue()

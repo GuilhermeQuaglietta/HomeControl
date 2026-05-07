@@ -26,7 +26,7 @@ namespace HomeControl.AccessControl.UnitTest.Seedwork
         }
         public static IJwtHandler GenerateIJwtHandler(JwtUser user, string jwtUser)
         {
-            Mock<IJwtHandler> mock = new Mock<IJwtHandler>();
+            Mock<IJwtHandler> mock = new();
             mock.Setup(x => x.GenerateToken(It.IsAny<IJwtConfiguration>(), It.IsAny<int>(), It.IsAny<string>(), It.IsAny<string>())).Returns(jwtUser);
             mock.Setup(x => x.VerifyToken(It.IsAny<IJwtConfiguration>(), It.IsAny<string>())).Returns(new JwtValidationResult(user));
             return mock.Object;
@@ -37,7 +37,7 @@ namespace HomeControl.AccessControl.UnitTest.Seedwork
         }
         public static IJwtConfiguration GenerateIJwtConfiguration(string audience, string issuer, string secretKey, int hoursToExpire)
         {
-            Mock<IJwtConfiguration> mock = new Mock<IJwtConfiguration>();
+            Mock<IJwtConfiguration> mock = new();
             mock.SetupGet(x => x.Audience).Returns(audience);
             mock.SetupGet(x => x.Issuer).Returns(issuer);
             mock.SetupGet(x => x.SecretKey).Returns(secretKey);

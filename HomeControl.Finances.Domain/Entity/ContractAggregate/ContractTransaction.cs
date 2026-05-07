@@ -38,17 +38,15 @@ namespace HomeControl.Finances.Domain.Entity.ContractAggregate
 
         public void AddItensList(IEnumerable<ContractTransactionItem> purchaseItens)
         {
-            if (purchaseItens == null)
-                throw new ArgumentNullException(nameof(purchaseItens));
+            ArgumentNullException.ThrowIfNull(purchaseItens);
 
-            _itens = purchaseItens.ToList();
+            _itens = [.. purchaseItens];
             _itens.ForEach(x => BindItem(ref x));
             CalculateTotalValue();
         }
         public void AddItem(ContractTransactionItem item)
         {
-            if (item == null)
-                throw new ArgumentNullException(nameof(item));
+            ArgumentNullException.ThrowIfNull(item);
 
             BindItem(ref item);
             _itens.Add(item);
@@ -62,8 +60,7 @@ namespace HomeControl.Finances.Domain.Entity.ContractAggregate
         }
         public void UpdateItem(int index, ContractTransactionItem item)
         {
-            if (item == null)
-                throw new ArgumentNullException(nameof(item));
+            ArgumentNullException.ThrowIfNull(item);
 
             BindItem(ref item);
             var oldItem = _itens[index];

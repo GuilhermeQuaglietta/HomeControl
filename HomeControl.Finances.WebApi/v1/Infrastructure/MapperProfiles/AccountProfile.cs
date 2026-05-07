@@ -12,7 +12,6 @@ namespace HomeControl.Finances.WebApi.Infrastructure.MapperProfiles
             CreateMap<Account, AccountEntity>().ReverseMap();
             CreateMap<AccountTransaction, AccountTransactionEntity>().ReverseMap();
             CreateMap<AccountTransfer, AccountTransferEntity>().ReverseMap();
-
             CreateMap<AccountTypeEntity, AccountTypeRequest>().ReverseMap();
         }
     }

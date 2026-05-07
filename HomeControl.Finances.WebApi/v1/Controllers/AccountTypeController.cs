@@ -1,8 +1,8 @@
 ﻿using AutoMapper;
 using HomeControl.Finances.Infrastructure.Persistence.AccountData.Entity;
 using HomeControl.Finances.Infrastructure.Persistence.AccountData.Repository;
-using HomeControl.Finances.WebApi.Infrastructure.Filters;
 using HomeControl.Finances.WebApi.v1.Infrastructure.Controllers;
+using HomeControl.Finances.WebApi.v1.Infrastructure.Filters;
 using HomeControl.Finances.WebApi.v1.Message.AccountMessage;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,16 +11,10 @@ namespace HomeControl.Finances.WebApi.v1.Controllers
     [ApiController]
     [Route("api/v1/AccountType")]
     [FinancesAuthorizeFilter]
-    public class AccountTypeController : BaseController
+    public class AccountTypeController(IAccountTypeRepository repository, IMapper mapper) : BaseController
     {
-        protected readonly IAccountTypeRepository Repository;
-        protected readonly IMapper Mapper;
-
-        public AccountTypeController(IAccountTypeRepository repository, IMapper mapper)
-        {
-            Repository = repository;
-            Mapper = mapper;
-        }
+        protected readonly IAccountTypeRepository Repository = repository;
+        protected readonly IMapper Mapper = mapper;
 
         [HttpGet]
         public virtual ActionResult Get()

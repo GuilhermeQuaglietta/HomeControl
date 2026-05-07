@@ -12,8 +12,7 @@ namespace HomeControl.AccessControl.Infrastructure.Seedwork
         public AccessControlDbContext(DbContextOptions options)
             : base(options)
         {
-            if (options == null)
-                throw new ArgumentNullException(nameof(options));
+            ArgumentNullException.ThrowIfNull(options);
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

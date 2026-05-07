@@ -85,13 +85,8 @@ namespace HomeControl.Core.Infrastructure.Repository
 
         public void Delete(int id, int ownerId)
         {
-            var entity = Find(id, ownerId);
-
-            if (entity == null)
-                throw new InvalidOperationException("Entity not found");
-
+            var entity = Find(id, ownerId) ?? throw new InvalidOperationException("Entity not found");
             CheckOwner(entity, ownerId);
-
             Delete(entity, ownerId);
         }
 

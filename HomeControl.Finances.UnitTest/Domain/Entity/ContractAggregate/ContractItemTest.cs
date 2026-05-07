@@ -10,7 +10,7 @@ namespace HomeControl.Finances.UnitTest.Domain.Entity.ContractAggregate
         [TestMethod]
         public void ContractItem_Construtor_NoValues_AssertDefaultValues()
         {
-            ContractItem item = new ContractItem();
+            ContractItem item = new();
 
             Assert.AreEqual(0, item.Id);
             Assert.AreEqual(0, item.ContractId);
@@ -22,7 +22,7 @@ namespace HomeControl.Finances.UnitTest.Domain.Entity.ContractAggregate
         [TestMethod]
         public void ContractItem_Construtor_Value_TransactionType_AssertDefaultValues()
         {
-            ContractItem item = new ContractItem(100, TransactionType.Credit);
+            ContractItem item = new(100, TransactionType.Credit);
 
             Assert.AreEqual(0, item.Id);
             Assert.AreEqual(0, item.ContractId);
@@ -34,7 +34,7 @@ namespace HomeControl.Finances.UnitTest.Domain.Entity.ContractAggregate
         [TestMethod]
         public void ContractItem_SetId_Assert_ValueIsSet()
         {
-            ContractItem item = new ContractItem
+            ContractItem item = new()
             {
                 Id = 1
             };
@@ -43,7 +43,7 @@ namespace HomeControl.Finances.UnitTest.Domain.Entity.ContractAggregate
         [TestMethod]
         public void ContractItem_SetContractId_Assert_ValueIsSet()
         {
-            ContractItem item = new ContractItem
+            ContractItem item = new()
             {
                 ContractId = 1
             };
@@ -52,7 +52,7 @@ namespace HomeControl.Finances.UnitTest.Domain.Entity.ContractAggregate
         [TestMethod]
         public void ContractItem_SetProductId_Assert_ValueIsSet()
         {
-            ContractItem item = new ContractItem
+            ContractItem item = new()
             {
                 ProductId = 1
             };
@@ -61,13 +61,13 @@ namespace HomeControl.Finances.UnitTest.Domain.Entity.ContractAggregate
         [TestMethod]
         public void ContractItem_SetTotalValue_Assert_ValueIsSet()
         {
-            ContractItem item = new ContractItem(100, TransactionType.Credit);
+            ContractItem item = new(100, TransactionType.Credit);
             Assert.AreEqual(100, item.TotalValue);
         }
         [TestMethod]
         public void ContractItem_SetTransactionType_Assert_ValueIsSet()
         {
-            ContractItem item = new ContractItem
+            ContractItem item = new()
             {
                 TransactionType = TransactionType.Credit
             };

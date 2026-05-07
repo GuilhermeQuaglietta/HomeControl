@@ -14,8 +14,7 @@ namespace HomeControl.Finances.Infrastructure.Persistence.AccountData
         public AccountDbContext(DbContextOptions options)
             : base(options)
         {
-            if (options == null)
-                throw new ArgumentNullException(nameof(options));
+            ArgumentNullException.ThrowIfNull(options);
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
