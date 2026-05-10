@@ -19,7 +19,6 @@
     <ProjectReference Include="..\HomeControl.Finances.Domain\HomeControl.Finances.Domain.csproj" />
     <ProjectReference Include="..\HomeControl.Finances.Infrastructure\HomeControl.Finances.Infrastructure.csproj" />
     <ProjectReference Include="..\HomeControl.Finances.Util\HomeControl.Finances.Util.csproj" />
-    <ProjectReference Include="..\HomeControl.Identity.Web\HomeControl.Identity.Web.csproj" />
     <ProjectReference Include="..\HomeControl.Identity\HomeControl.Identity.csproj" />
   </ItemGroup>
 

@@ -1,4 +1,4 @@
-﻿using HomeControl.Identity.Web.Filters;
+﻿using HomeControl.Identity.Jwt.Filters;
 
 namespace HomeControl.Finances.WebApi.v1.Infrastructure.Filters
 {

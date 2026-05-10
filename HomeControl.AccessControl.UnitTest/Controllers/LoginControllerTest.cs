@@ -164,7 +164,7 @@ namespace HomeControl.AccessControl.UnitTest.Controllers
                 Recoverykey = TestConstants.RecoveryKey
             };
         }
-        private LoginController GenerateController()
+        private static LoginController GenerateController()
         {
             var testUser = EntityHelper.GenerateUser();
             return GenerateController(testUser);
